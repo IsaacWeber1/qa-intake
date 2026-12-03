@@ -1,0 +1,77 @@
+---
+name: qa-intake
+description: Turns a short, informal report of a problem in the product — a few sentences plus any screenshots or screen recordings — into one confirmed, evidence-backed issue in the team's QA tracker in Notion. Use when someone wants to report a bug, a glitch, a layout or design problem, or a requested improvement; re-test an issue said to be fixed; give feedback on an early build; or asks whether a problem is already being tracked.
+---
+
+# QA intake
+
+Turn a teammate's report into an issue that says exactly what they meant, rests on evidence, sits in its context, and
+lets whoever takes it start investigating without redoing this work. Document; never diagnose or fix.
+
+## At the start
+
+- The scripts `frames.py`, `trim.py` and `qa_post.py`: carry each one needed from the plugin's copy (`${CLAUDE_SKILL_DIR}/scripts/`) into this session,
+  and check its SHA-256 against that copy before running it.
+- The reporter's Notion integration token, saved once in a file in the connected folder. Where there is none, walk them
+  through creating it in Notion, sharing it with the QA tracker and saving it into that file. Check that it reaches the
+  tracker without printing it; never ask for it in chat.
+
+Where a step cannot be done here — a package that will not install, the tracker out of reach — carry on with the rest,
+and the issue says what could not be done, and why (step 9).
+
+## Which workflow
+
+- **A new report:** steps 1 to 9.
+- **A re-test of an issue said to be fixed:** steps 1 to 9, with *Re-test* below.
+- **Feedback on an early build:** steps 1 to 9, filed in the standard's form for an early build.
+- **"Is anyone already on this?":** steps 1 to 4; answer with what was found and what the evidence shows; file nothing
+  unless asked.
+
+## Steps
+
+Copy this checklist and tick each step as it is done:
+
+- [ ] 1 Receive
+- [ ] 2 Understand
+- [ ] 3 Context
+- [ ] 4 Evidence
+- [ ] 5 Draft
+- [ ] 6 Check
+- [ ] 7 Confirm
+- [ ] 8 Post
+- [ ] 9 Report
+
+1. **Receive.** Keep the reporter's words verbatim, their style included.
+2. **Understand.** Whenever anything material had to be inferred — what the problem is, which screen, what was
+   expected — state it back in plain words, each concern on its own. Their interpretations stay theirs. Ask few, plain
+   questions, about what they saw, only for what nothing else can supply.
+3. **Context.** Before drafting, read the tracker, the data source
+   `collection://0a35c2d3-3887-8317-90bf-076cbd7fbd82`: its schema with `Notion:notion-fetch`; open issues and those
+   awaiting verification, by symptom and screen, with `Notion:notion-search` and `Notion:notion-query-data-sources`; each
+   candidate whole with `Notion:notion-fetch`. Note how far the context reached.
+4. **Evidence.** Examine every piece before writing. Name the state a screenshot shows before comparing it. For a
+   recording in the connected folder, after `pip install av pillow`: `python3 frames.py <recording> <sheet.png>
+   --motions`, then `python3 frames.py <recording> <sheet.png> --step 0.1 --from <s> --to <e>` over the motions that
+   matter; look at each sheet; cut a clip with `python3 trim.py <recording> <clip.mp4> --from <s> --to <e>` and read it
+   back the same way. Mark each statement as shown, the reporter's, inferred or unverified. Where the evidence is thin,
+   ask for one capture the reporter can make; where something cannot be examined here, say so.
+5. **Draft.** Read the team's standard whole (`${CLAUDE_SKILL_DIR}/references/authoring-standard.md`), then draft to it, carrying the account: what was supplied, what
+   was done, what each statement rests on, and what was left.
+6. **Check** the draft against the standard as read; the tracker's own checks run in `qa_post.py` at the post.
+7. **Confirm.** State the exact draft back to the reporter and, where an existing issue may be the same, ask in their
+   terms; post only on their explicit yes.
+8. **Post** the confirmed version: its `notion.json` and evidence in one folder, then `python3 qa_post.py post <folder>`,
+   its `NOTION_TOKEN` filled from the token's file; a failed re-test as a round of the original. Post only through
+   `qa_post.py`, never through the Notion connector.
+9. **Report** the read-back — `qa_post.py` exits 0 only when every read-back matches — the posted page's link for the
+   reporter to check, and what could not be established, and why. Then wait for the reporter.
+
+## Re-test
+
+Look first for the original issue's own symptom, at its steps and at the moment its evidence shows it, at the resolution
+it was measured at. Keep its environment unless the reporter says otherwise. Say what passes and what fails.
+
+## Never
+
+Diagnose, or design a fix beyond one line suggesting one; change the tracker's structure, anyone else's issue, or a
+status beyond the standard; post an issue through the Notion connector. Raise anything with consequences instead.
