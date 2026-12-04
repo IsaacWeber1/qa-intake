@@ -14,8 +14,9 @@ is on.
    package index (`pypi.org` and `files.pythonhosted.org`) and `api.notion.com`.
 3. **Connect Notion.** Claude's Notion connector, connected to the team's workspace.
 4. **Work in Cowork with a folder connected.** Put your screen recordings in that folder. The first time, Claude walks
-   you through making your own Notion integration token, sharing it with the QA Tracker, and saving it into a file in
-   that folder. Never paste the token into the chat.
+   you through making your own Notion personal access token — a few clicks at
+   [notion.so/developers/tokens](https://www.notion.so/developers/tokens), no sharing step — and pasting it into
+   `notion-token.txt` in that folder. Never paste the token into the chat.
 
 ## Use it
 

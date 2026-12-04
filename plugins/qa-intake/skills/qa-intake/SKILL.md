@@ -12,9 +12,12 @@ lets whoever takes it start investigating without redoing this work. Document; n
 
 - The scripts `frames.py`, `trim.py` and `qa_post.py`: carry each one needed from the plugin's copy (`${CLAUDE_SKILL_DIR}/scripts/`) into this session,
   and check its SHA-256 against that copy before running it.
-- The reporter's Notion integration token, saved once in a file in the connected folder. Where there is none, walk them
-  through creating it in Notion, sharing it with the QA tracker and saving it into that file. Check that it reaches the
-  tracker without printing it; never ask for it in chat.
+- The reporter's Notion personal access token, saved once in `notion-token.txt` in the connected folder. Where there is
+  none, take them through the fewest steps: create the empty file in the folder; ask them to open
+  https://www.notion.so/developers/tokens, select **New token**, name it, give it the **Notion API** capability (and,
+  if a workspace picker appears, the workspace with the QA tracker), select **Create token** and copy it; then to open
+  `notion-token.txt` from the folder, paste the token in and save. No sharing step is needed. Check that it reaches
+  the tracker without printing it; never ask for it in chat.
 
 Where a step cannot be done here — a package that will not install, the tracker out of reach — carry on with the rest,
 and the issue says what could not be done, and why (step 9).
@@ -61,7 +64,7 @@ Copy this checklist and tick each step as it is done:
 7. **Confirm.** State the exact draft back to the reporter and, where an existing issue may be the same, ask in their
    terms; post only on their explicit yes.
 8. **Post** the confirmed version: its `notion.json` and evidence in one folder, then `python3 qa_post.py post <folder>`,
-   its `NOTION_TOKEN` filled from the token's file; a failed re-test as a round of the original. Post only through
+   its `NOTION_TOKEN` filled from `notion-token.txt`; a failed re-test as a round of the original. Post only through
    `qa_post.py`, never through the Notion connector.
 9. **Report** the read-back — `qa_post.py` exits 0 only when every read-back matches — the posted page's link for the
    reporter to check, and what could not be established, and why. Then wait for the reporter.
