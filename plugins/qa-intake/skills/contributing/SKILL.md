@@ -17,12 +17,12 @@ them.
 3. Submitting needs their own GitHub account. If they have none, walk them through making a free one: they open
    https://github.com/signup, or select **Continue with Google** there, follow its prompts, and verify their email
    address when asked.
-4. On their yes, submit it for them with their own GitHub account, the standard open-source way: the report as an
-   issue on `ai-tool-development/qa-intake`; a fix as a pull request from their fork of it, which needs no access to the
-   repository itself. Sign them in to GitHub where it asks, walking them through it, and give them the link to what you
-   submitted. Only where GitHub cannot be reached from here, give them the link to the tool's issue form instead,
-   filled with the report — a pull request's change described in it — each value URL-encoded; they open it signed in
-   to GitHub and submit it:
+4. On their yes, submit it for them with their own GitHub account, the standard open-source way: the report as an issue
+   on `ai-tool-development/qa-intake`; a fix as a pull request from their fork of it, the plugin's `version` raised as
+   the repository's CONTRIBUTING.md asks, which needs no access to the repository itself. Sign them in to GitHub where
+   it asks, walking them through it, and give them the link to what you submitted. Only where GitHub cannot be reached
+   from here, give them the link to the tool's issue form instead, filled with the report — a pull request's change
+   described in it — each value URL-encoded; they open it signed in to GitHub and submit it:
    `https://github.com/ai-tool-development/qa-intake/issues/new?template=tool-problem.yml&title=<title>&what-happened=<…>&step=<…>&error=<…>&expected=<…>&environment=<…>`.
    Where that link would be long, fill only `title` and `what-happened`, and give the rest in chat to paste.
 5. If they want to make a change themselves, point them to

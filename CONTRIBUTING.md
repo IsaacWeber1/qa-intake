@@ -14,9 +14,11 @@ Issues are public: never include a Notion token, your team's tracker contents or
 ## Propose a change
 
 1. Fork the repository and make the change on a branch.
-2. Try it end to end: add your fork as a marketplace in Claude and install the plugin from it, or test it locally in
+2. Raise the plugin's `version` in `plugins/qa-intake/.claude-plugin/plugin.json` (for example 1.0.0 to 1.0.1).
+   Without a raised version, the change reaches no one.
+3. Try it end to end: add your fork as a marketplace in Claude and install the plugin from it, or test it locally in
    an equivalent way, then run a real report through it.
-3. Open a pull request saying what changed, why, and how you tried it.
+4. Open a pull request saying what changed, why, and how you tried it.
 
 Never commit a Notion token or anything from the tracker.
 
@@ -28,7 +30,7 @@ owners, the maintainers team.
 
 ## What a merge does
 
-A change merged to `main` reaches everyone who has the plugin with *Sync automatically* on.
+A change merged to `main` with a raised `version` reaches everyone who has the plugin with *Sync automatically* on.
 
 ## License
 

@@ -3,8 +3,8 @@
 A Claude plugin that turns a short, informal report of a problem in the product — a few sentences plus any screenshots
 or screen recordings — into one confirmed, evidence-backed issue in the team's QA tracker in Notion.
 
-This is the first version. Its guidance will be refined, and each update reaches you by itself once *Sync automatically*
-is on.
+This is the first version. Its guidance will be refined, and each new version reaches you by itself once
+*Sync automatically* is on.
 
 ## Set up once
 
