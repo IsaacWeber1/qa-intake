@@ -1,0 +1,42 @@
+name: Problem with the tool
+description: Something in the qa-intake plugin didn't work as described.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is public. Leave out your Notion token, your team's tracker contents, and anything else private.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What went wrong, in your own words.
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Where in the workflow
+      description: Setup, or the step it happened at — for example "8 Post".
+  - type: textarea
+    id: error
+    attributes:
+      label: Error text
+      description: The exact error message, if there was one.
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: input
+    id: environment
+    attributes:
+      label: Where it ran
+      description: The Claude app and its version; chat or Cowork.
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you submit
+      options:
+        - label: This report contains no Notion token, no tracker contents and nothing else private.
+          required: true

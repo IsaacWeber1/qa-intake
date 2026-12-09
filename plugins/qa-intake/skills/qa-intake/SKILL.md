@@ -29,6 +29,7 @@ and the issue says what could not be done, and why (step 9).
 - **Feedback on an early build:** steps 1 to 9, filed in the standard's form for an early build.
 - **"Is anyone already on this?":** steps 1 to 4; answer with what was found and what the evidence shows; file nothing
   unless asked.
+- **A problem with this tool itself:** the plugin's *contributing* skill.
 
 ## Steps
 

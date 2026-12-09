@@ -23,3 +23,17 @@ is on.
 Tell Claude what you saw, in your own words, with your screenshots or recordings. It states back what it understood,
 asks only what it needs, shows you the exact issue before anything is posted, and posts only on your yes. Then it gives
 you the link to the posted issue, so you can check it.
+
+## Report a problem with the tool
+
+If something in the plugin doesn't work as described, tell Claude. It drafts a report, or a fix, shows it to you, and
+once you agree submits it here for you; where your Claude can't submit to GitHub, it gives you a link to open and
+submit. Either way, submitting needs a GitHub account; if you don't have one, Claude walks you through making a free
+one. Everything here is public, so the draft leaves out your Notion token and anything private. You can also open an
+issue yourself:
+[Problem with the tool](https://github.com/ai-tool-development/qa-intake/issues/new?template=tool-problem.yml).
+
+## Contribute
+
+Fixes and improvements are welcome as pull requests: see [CONTRIBUTING.md](CONTRIBUTING.md). The plugin is licensed
+under the [Apache License 2.0](LICENSE).
