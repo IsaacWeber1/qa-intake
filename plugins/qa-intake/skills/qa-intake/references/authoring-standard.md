@@ -1,7 +1,7 @@
 # The authoring standard — how an issue is written
 
 The conventions every issue follows, and the ones that change with the kind of issue. Property names and options are
-the fetched schema's (`10-integration.md`).
+the fetched schema's.
 
 ## What every issue has
 
@@ -42,8 +42,8 @@ Last, one line naming the QA Tracker issues the finding may be related to, each 
 
 **References.** An issue is self-contained wherever it can be. A link out, to another issue, a document or a commit, is
 made where it improves the issue, and it is precise: another QA Tracker issue as a direct link to its page; a document by
-its full path from the repository root (`dev-tools/…`, or the regassist repository's own path); a commit by its hash. A
-reference with nothing specific behind it is cited specifically or left out.
+its full path from its repository's root; a commit by its hash. A reference with nothing specific behind it is cited
+specifically or left out.
 
 ## What changes with the kind of issue
 
