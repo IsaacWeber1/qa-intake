@@ -13,11 +13,38 @@ lets whoever takes it start investigating without redoing this work. Document; n
 - The scripts `frames.py`, `trim.py` and `qa_post.py`: carry each one needed from the plugin's copy (`${CLAUDE_SKILL_DIR}/scripts/`) into this session,
   and check its SHA-256 against that copy before running it.
 - The reporter's Notion personal access token, saved once in `notion-token.txt` in the connected folder. Where there is
-  none, take them through the fewest steps: create the empty file in the folder; ask them to open
-  https://www.notion.so/developers/tokens, select **New token**, name it, give it the **Notion API** capability (and,
-  if a workspace picker appears, the workspace with the QA tracker), select **Create token** and copy it; then to open
-  `notion-token.txt` from the folder, paste the token in and save. No sharing step is needed. Check that it reaches
-  the tracker without printing it; never ask for it in chat.
+  none, give them this block to paste into Terminal on their Mac, the connected folder's path filled in. It is set out
+  one step to a line so they can follow what it does; with no `#` comments, which zsh would try to run:
+
+  ```
+  (
+    set -e
+    cd '<connected folder>'
+    open https://www.notion.so/developers/tokens
+    printf '\nPaste your Notion token and press Return (it will stay hidden): '
+    read -rs T; echo
+    if [[ $T == ntn_* ]]; then
+      printf '%s' "$T" > notion-token.txt
+      chmod 600 notion-token.txt
+      echo 'Saved. Go back to Claude and say done.'
+    else
+      echo 'That does not look like a Notion token. Nothing was saved. Copy it again and run this again.'
+    fi
+  )
+  ```
+
+  In order: stop at the first failure; go to the folder; open Notion's token page; ask for the token without showing
+  it; save it only if it looks like a Notion token, readable only by them. The parentheses run it apart from their
+  shell, so the token is gone when it ends. They paste the whole block and press Return. On the token page they select
+  **New token**, name it, give it the **Notion API** capability (and, if a workspace picker appears, the workspace with
+  the QA tracker), leave the expiry at its default of 1 year, select **Create token** and copy it; then they paste it
+  into Terminal — nothing appears as they paste — and press Return. No sharing step is needed. When they say it is
+  done, check that it reaches the tracker without printing it; never ask for it in chat.
+- Where they see no **New token**: guests and restricted members cannot make one, and in some workspaces only owners
+  can. Ask them to ask a workspace owner to let them, and meanwhile carry on with everything that needs no token —
+  steps 1 to 7, the draft kept for them to post later.
+- When Notion answers `401` (`unauthorized`), the token has expired or been revoked: have them make a new one and run
+  the command again; the new token replaces the old one in the file.
 
 Where a step cannot be done here — a package that will not install, the tracker out of reach — carry on with the rest,
 and the issue says what could not be done, and why (step 9).
