@@ -4,7 +4,8 @@ A Claude plugin that turns a short, informal report of a problem in the product 
 or screen recordings — into one confirmed, evidence-backed issue in the team's QA tracker in Notion.
 
 This is the first version. Its guidance will be refined, and each new version reaches you by itself once
-*Sync automatically* is on.
+*Sync automatically* is on. A chat already open keeps the version it started with until the skill runs again, or until
+you start a new chat.
 
 ## Set up once
 
@@ -28,10 +29,11 @@ you the link to the posted issue, so you can check it.
 
 ## Report a problem with the tool
 
-If something in the plugin doesn't work as described, tell Claude. It drafts a report, or a fix, shows it to you, and
-once you agree submits it here for you; where your Claude can't submit to GitHub, it gives you a link to open and
-submit. Either way, submitting needs a GitHub account; if you don't have one, Claude walks you through making a free
-one. Everything here is public, so the draft leaves out your Notion token and anything private. You can also open an
+If something in the plugin doesn't work as described, tell Claude. It drafts a report, or a fix, and shows it to you.
+Once you agree, it does every step it can and gives you a link that opens the issue or pull request already filled in:
+you check it and submit. A fix goes through your own copy (fork) of the project, which you make once, with one click.
+Submitting needs a GitHub account; if you don't have one, Claude walks you through making a free one. Everything here
+is public, so the draft leaves out your Notion token and anything private. You can also open an
 issue yourself:
 [Problem with the tool](https://github.com/ai-tool-development/qa-intake/issues/new?template=tool-problem.yml).
 
