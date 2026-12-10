@@ -96,8 +96,8 @@ Copy this checklist and tick each step as it is done:
    evidence under `evidence/`, in the form `qa_post.py` posts and the properties in the standard's order. From here on
    that file is the draft: change it in place; never write the post again.
 6. **Check** the draft against the standard as read; the tracker's own checks run in `qa_post.py` at the post.
-7. **Confirm.** Run `python3 qa_post.py preview <folder>` and show its output to the reporter as printed, without
-   retelling it. Where an existing issue may be the same, ask that first, in their terms. Then ask with your question
+7. **Confirm.** Run `python3 qa_post.py preview <folder>`, its `NOTION_TOKEN` filled from `notion-token.txt`, and show
+   its output to the reporter as printed, without retelling it. Where an existing issue may be the same, ask that first, in their terms. Then ask with your question
    card: **Post as shown**, or **Request changes**, their notes in its Other box; where no card appears, ask in plain
    words. On changes, edit `notion.json`, preview it again and ask again. Post only on their explicit yes.
 8. **Post** the approved folder, unchanged since its preview: `python3 qa_post.py post <folder>`, its `NOTION_TOKEN`

@@ -42,9 +42,11 @@ listed, and stays.
   qa_post.py preview <dir>
 
 preview <dir> reads <dir>/notion.json as post does and prints it as Markdown, laid out as the issue will read: its
-title; its properties in the standard's order, any others after them; Description; Steps to Reproduce; then the body in
-order — a text block as written, an image or video as its file name and caption, nothing uploaded; with "round", the
-original it is filed under. It sends nothing and needs no token.
+title; its properties in the standard's order, any others after them — a person by name, a property left empty not
+shown, an unset Status as the tracker's default, a round as the original it is filed under; Description; Steps to
+Reproduce; then the body in order — a text block as written, an image or video as its file name and caption, nothing
+uploaded. With NOTION_TOKEN set it reads the tracker's schema and each person's name and writes nothing; without it, a
+person shows by id.
 
 --dry-run, for post and status, prints each request instead of sending it, reading the schema from --schema (a data
 source object as GET /v1/data_sources/<id> returns it) and no token; for fetch and manifest it reads and compares as
@@ -430,17 +432,41 @@ def cell(v) -> str:
     return text.replace("|", "\\|").replace("\n", " ")
 
 
+def names(props: dict) -> dict:
+    """Each person's name by their id, read with NOTION_TOKEN; none without it, and an id it cannot read stays an id."""
+    token = os.environ.get(TOKEN_VAR, "").strip()
+    if not token:
+        return {}
+    n, found = Notion(token, False), {}
+    try:
+        schema = n.call("GET", f"/data_sources/{DATA_SOURCE}")
+    except (SystemExit, OSError):                            # a refused or unreachable token: the ids stay
+        return {}
+    for k, v in props.items():
+        if schema.get("properties", {}).get(k, {}).get("type") == "people":
+            for uid in v:
+                try:
+                    found[uid] = n.call("GET", f"/users/{uid}").get("name") or uid
+                except (SystemExit, OSError):
+                    found[uid] = uid
+    return found
+
+
 def preview(d: Path) -> int:
     spec = json.loads((d / "notion.json").read_text())
-    props = spec["properties"]
+    props = {k: v for k, v in spec["properties"].items() if v not in (None, "", [])}
+    who = names(props)
     out = [f"# {props.get(TITLE) or '(untitled)'}"]
+    rest = [k for k in props if k not in ORDER and k != TITLE and k not in SECTIONS]
+    rows = [f"| {k} | {cell([who.get(x, x) for x in props[k]] if isinstance(props[k], list) else props[k])} |"
+            for k in [k for k in ORDER if k in props] + rest]
+    if "Status" not in props:
+        rows.append("| Status | the tracker's default |")
     rnd = spec.get("round")
     if rnd:
-        out.append(f"Filed under {rnd['parent']} as round {rnd['n']}.")
-    rest = [k for k in props if k not in ORDER and k != TITLE and k not in SECTIONS]
-    rows = [f"| {k} | {cell(props[k])} |" for k in [k for k in ORDER if k in props] + rest]
-    if rows:
-        out.append("\n".join(["| Property | Value |", "|---|---|"] + rows))
+        original = f"QA Issues ({rnd['n']}) of {rnd['parent']}"
+        rows.append(f"| Round | {cell(original)} |")
+    out.append("\n".join(["| Property | Value |", "|---|---|"] + rows))
     out += [f"## {k}\n\n{props[k]}" for k in SECTIONS if k in props]
     body = spec.get("body", [])
     if body:
