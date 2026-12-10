@@ -48,6 +48,9 @@ lets whoever takes it start investigating without redoing this work. Document; n
 
 Where a step cannot be done here — a package that will not install, the tracker out of reach — carry on with the rest,
 and the issue says what could not be done, and why (step 9).
+When the session's network refuses `api.notion.com`, `pypi.org` or `files.pythonhosted.org`, give them
+https://claude.ai/new#settings/capabilities/allowed-websites to add it (Settings → Capabilities → Allowed websites;
+on a Team or Enterprise plan, an owner may need to add it), then try again, in a new chat if it is still refused.
 
 ## Which workflow
 

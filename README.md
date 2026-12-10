@@ -11,8 +11,10 @@ you start a new chat.
 
 1. **Add the plugin.** In Claude, go to **Customize → Plugins → Add marketplace** and add `ai-tool-development/qa-intake`.
    Install **qa-intake**, and turn on **Sync automatically**.
-2. **Allow the websites it needs.** In Claude's settings, under **Capabilities → Allowed websites**, admit the Python
-   package index (`pypi.org` and `files.pythonhosted.org`) and `api.notion.com`.
+2. **Allow the websites it needs.** Open
+   [Claude's allowed websites](https://claude.ai/new#settings/capabilities/allowed-websites) (or **Settings →
+   Capabilities → Allowed websites**) and add `api.notion.com`, `pypi.org` and `files.pythonhosted.org`. On a Team or
+   Enterprise plan, an owner may need to add them in the organization's settings.
 3. **Connect Notion.** Claude's Notion connector, connected to the team's workspace.
 4. **Work in Cowork with a folder connected.** Put your screen recordings in that folder. The first time, Claude gives
    you one command to paste into Terminal: it opens
