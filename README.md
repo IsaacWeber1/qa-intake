@@ -13,10 +13,12 @@ This is the first version. Its guidance will be refined, and each new version re
 2. **Allow the websites it needs.** In Claude's settings, under **Capabilities → Allowed websites**, admit the Python
    package index (`pypi.org` and `files.pythonhosted.org`) and `api.notion.com`.
 3. **Connect Notion.** Claude's Notion connector, connected to the team's workspace.
-4. **Work in Cowork with a folder connected.** Put your screen recordings in that folder. The first time, Claude walks
-   you through making your own Notion personal access token — a few clicks at
-   [notion.so/developers/tokens](https://www.notion.so/developers/tokens), no sharing step — and pasting it into
-   `notion-token.txt` in that folder. Never paste the token into the chat.
+4. **Work in Cowork with a folder connected.** Put your screen recordings in that folder. The first time, Claude gives
+   you one command to paste into Terminal: it opens
+   [notion.so/developers/tokens](https://www.notion.so/developers/tokens), where you make your own Notion personal
+   access token in a few clicks, no sharing step, and then waits for you to paste the token back into Terminal, where
+   it stays hidden and is saved as `notion-token.txt` in that folder. Never paste the token into the chat. The token
+   lasts a year; when it runs out, Claude has you make a new one the same way.
 
 ## Use it
 
