@@ -39,6 +39,13 @@ and each file in <dir>/evidence/ whose bytes are identical to one of them (sha25
 named) is entered under its local name and named in .gitignore; every local file the page holds no identical copy of is
 listed, and stays.
 
+  qa_post.py preview <dir>
+
+preview <dir> reads <dir>/notion.json as post does and prints it as Markdown, laid out as the issue will read: its
+title; its properties in the standard's order, any others after them; Description; Steps to Reproduce; then the body in
+order — a text block as written, an image or video as its file name and caption, nothing uploaded; with "round", the
+original it is filed under. It sends nothing and needs no token.
+
 --dry-run, for post and status, prints each request instead of sending it, reading the schema from --schema (a data
 source object as GET /v1/data_sources/<id> returns it) and no token; for fetch and manifest it reads and compares as
 usual and writes nothing. A live run uses the running developer's own Notion integration token, from the NOTION_TOKEN
@@ -413,6 +420,42 @@ def manifest(n: Notion, d: Path, refs: list[str], dry: bool) -> int:
     return 0
 
 
+# -- the preview -------------------------------------------------------------------------------------------------
+ORDER = ("Type", "Priority", "Client (Implementation)", "Environment", "Target", "Reported By", "Person")
+TITLE, SECTIONS = "Title", ("Description", "Steps to Reproduce")
+
+
+def cell(v) -> str:
+    text = ", ".join(v) if isinstance(v, list) else str(v)
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+def preview(d: Path) -> int:
+    spec = json.loads((d / "notion.json").read_text())
+    props = spec["properties"]
+    out = [f"# {props.get(TITLE) or '(untitled)'}"]
+    rnd = spec.get("round")
+    if rnd:
+        out.append(f"Filed under {rnd['parent']} as round {rnd['n']}.")
+    rest = [k for k in props if k not in ORDER and k != TITLE and k not in SECTIONS]
+    rows = [f"| {k} | {cell(props[k])} |" for k in [k for k in ORDER if k in props] + rest]
+    if rows:
+        out.append("\n".join(["| Property | Value |", "|---|---|"] + rows))
+    out += [f"## {k}\n\n{props[k]}" for k in SECTIONS if k in props]
+    body = spec.get("body", [])
+    if body:
+        out.append("## Body")
+    for item in body:
+        if "text" in item:
+            out.append(item["text"])
+            continue
+        kind = "video" if "video" in item else "image"
+        caption = item.get("caption", "")
+        out.append(f"**{kind.capitalize()}:** `{Path(item[kind]).name}`" + (f" — {caption}" if caption else ""))
+    print("\n\n".join(out))
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -424,7 +467,10 @@ def main() -> int:
     m = sub.add_parser("manifest"); m.add_argument("dir", type=Path)
     m.add_argument("--page", required=True, action="append", help="repeatable: every page that may hold the files")
     m.add_argument("--dry-run", action="store_true")
+    v = sub.add_parser("preview"); v.add_argument("dir", type=Path)
     a = ap.parse_args()
+    if a.cmd == "preview":
+        return preview(a.dir)
     if a.cmd in ("fetch", "manifest"):
         n = Notion(read_token(), False)
         return fetch(n, a.dir, a.dry_run) if a.cmd == "fetch" else manifest(n, a.dir, a.page, a.dry_run)
