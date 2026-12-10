@@ -19,11 +19,12 @@ Animation"*, *"Clicking out of keyboard"*.
 
 **Description.** Plain and first person, saying what happens; its content and length follow the issue, carrying
 nothing irrelevant or obvious to the developer who reads it, with line breaks where they read better. Where it matters,
-one of: the expected behaviour (*"instead just ending in "..""*); whether it is a regression
+one of: the expected behaviour, as the reporter gave it (*"instead just ending in "..""*); whether it is a regression
 (*"Clear regression from previous application state"*), stated plainly whenever it clearly is one, with the evidence that it
 worked before: the earlier issue or round, the commit that fixed it, or the application's earlier self; how far it reaches (*"I expect every instance is impacted"*);
 an assumption, marked as one (*"I assume … this issue reoccurs for real users"*). Where the findings carry a style, a
-colloquial reference or a metaphor, the Description carries it too, in the reporter's own words.
+colloquial reference or a metaphor, the Description carries it too, in the reporter's own words. Each of these comes
+from the reporter; none is added on their behalf.
 
 **Steps to Reproduce.** The shortest path, as `A -> B -> C`, starting from the place in the application rather than from
 opening it; two flows are separated by `;`. Where the finding cannot be reproduced, the field says so plainly. For a
@@ -35,7 +36,8 @@ Target where the surface is known · Reported By and Person, both the reporter.
 **Left unset.** Assigned to · DevNotes · Status, which keeps its default.
 
 **Body.** The evidence, each piece captioned with what it shows, and the expanded detail that does not belong in the
-Description, such as a list of examples. One line suggesting a fix, where there is one.
+Description, such as a list of examples. A fix only where the reporter describes a specific change to the application,
+in their words; the session never proposes one.
 Where several findings share a larger class, each issue names that class in one line and still describes its own concern in
 full, and the class guides which issues it is linked to.
 Last, one line naming the QA Tracker issues the finding may be related to, each as a direct link, where there are any.

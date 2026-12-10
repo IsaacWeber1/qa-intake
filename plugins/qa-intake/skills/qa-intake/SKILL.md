@@ -75,7 +75,9 @@ Copy this checklist and tick each step as it is done:
 1. **Receive.** Keep the reporter's words verbatim, their style included.
 2. **Understand.** Whenever anything material had to be inferred — what the problem is, which screen, what was
    expected — state it back in plain words, each concern on its own. Their interpretations stay theirs. Ask few, plain
-   questions, about what they saw, only for what nothing else can supply.
+   questions, about what they saw, only for what nothing else can supply. The reporter sets the issue's direction: what
+   should happen instead, and any change to make, come from them. Never add an expectation or a fix they did not give;
+   where one would help the developer, ask them.
 3. **Context.** Before drafting, read the tracker, the data source
    `collection://0a35c2d3-3887-8317-90bf-076cbd7fbd82`: its schema with `Notion:notion-fetch`; open issues and those
    awaiting verification, by symptom and screen, with `Notion:notion-search` and `Notion:notion-query-data-sources`; each
@@ -104,5 +106,6 @@ it was measured at. Keep its environment unless the reporter says otherwise. Say
 
 ## Never
 
-Diagnose, or design a fix beyond one line suggesting one; change the tracker's structure, anyone else's issue, or a
-status beyond the standard; post an issue through the Notion connector. Raise anything with consequences instead.
+Diagnose, or propose a fix or an expected behaviour the reporter did not give; change the tracker's structure, anyone
+else's issue, or a status beyond the standard; post an issue through the Notion connector. Raise anything with
+consequences instead.
