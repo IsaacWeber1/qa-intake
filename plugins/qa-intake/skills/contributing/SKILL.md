@@ -17,9 +17,19 @@ you can, leaving them one click on GitHub for each submission.
 3. Submitting needs their own GitHub account. If they have none, walk them through making a free one: they open
    https://github.com/signup, or select **Continue with Google** there, follow its prompts, and verify their email
    address when asked.
-4. On their yes, submit it the standard GitHub way, under their own account. A Claude chat or Cowork session pushes only
-   to repositories its GitHub account can push to, and can't open an issue or pull request here for someone who isn't a
-   maintainer, so you do every step you can and give them one click for the rest:
+4. On their yes, submit it the standard GitHub way, under their own account. How depends on where you run:
+   - **Claude Code on their own computer** (`CLAUDE_CODE_REMOTE` isn't `true`) with `gh auth status` showing them
+     signed in: use GitHub's CLI as usual. A report: `gh issue create --repo ai-tool-development/qa-intake`, the
+     form's sections in the body. A fix: `gh repo fork ai-tool-development/qa-intake --clone`, branch from `main`, make
+     the change, raise `version` in `plugins/qa-intake/.claude-plugin/plugin.json`, commit, push, then
+     `gh pr create --repo ai-tool-development/qa-intake`. Give them the link it prints.
+   - **An Anthropic-hosted session** — a chat, Cowork or Claude Code on the web (`CLAUDE_CODE_REMOTE` is `true`): its
+     GitHub access goes through Anthropic's proxy, which serves only repositories attached to the session and refuses
+     `gh pr` and `gh issue`. It can push to their fork but can't open an issue or pull request here for someone who
+     isn't a maintainer, so do every step you can and give them one click for the rest, as below.
+   - **Neither** (no signed-in `gh`, and no `add_repo`): give them the issue link in 2, a fix described in it.
+
+   In a hosted session:
    1. Find their GitHub login: `gh api user --jq .login`. If that fails, the session has no GitHub account: give them
       the issue link in 2, a fix described in it, and stop there.
    2. A report: give them the issue form's link, filled with the report, each value URL-encoded:
@@ -42,7 +52,7 @@ you can, leaving them one click on GitHub for each submission.
          comments, or read them with a GitHub connector if one is connected. Make the change and push it to the same
          branch, which updates the pull request; they select **Re-request review**.
 
-   Never ask for access to this repository for someone who isn't a maintainer, and never use `gh pr` or `gh issue`:
-   Claude's sessions refuse them.
+   Never ask for access to this repository for someone who isn't a maintainer. In a hosted session never use `gh pr` or
+   `gh issue`: the proxy refuses GitHub's GraphQL API, which they use.
 5. If they want to make a change themselves, point them to
    `https://github.com/ai-tool-development/qa-intake/blob/main/CONTRIBUTING.md`.
